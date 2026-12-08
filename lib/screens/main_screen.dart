@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'dashboard_screen.dart';
+import 'home_dashboard_screen.dart';
+import 'owner_vets_screen.dart';
+import 'pet_places_screen.dart';
 import 'pets_screen.dart';
 import 'reminders_screen.dart';
 
@@ -11,37 +13,58 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  int _currentIndex = 0;
-
-  final List<Widget> _screens = const [
-    DashboardScreen(),
-    PetsScreen(),
-    RemindersScreen(),
-  ];
+  int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
+    final List<Widget> screens = [
+      HomeDashboardScreen(
+        onNavigateToPets: () => setState(() => _selectedIndex = 1),
+        onNavigateToReminders: () => setState(() => _selectedIndex = 2),
+      ),
+      const PetsScreen(),
+      const RemindersScreen(),
+      const PetPlacesScreen(),
+      const OwnerVetsScreen(),
+    ];
+
     return Scaffold(
-      body: _screens[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: screens,
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        backgroundColor: Colors.white,
+        indicatorColor: const Color(0xFFFFC1CC),
+        onDestinationSelected: (int index) {
+          setState(() => _selectedIndex = index);
         },
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard_rounded),
-            label: 'Dashboard',
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard_rounded, color: Color(0xFFD81B60)),
+            label: 'Home',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.pets),
-            label: 'My Pets',
+          NavigationDestination(
+            icon: Icon(Icons.pets_outlined),
+            selectedIcon: Icon(Icons.pets_rounded, color: Color(0xFFD81B60)),
+            label: 'Pets',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications_active),
+          NavigationDestination(
+            icon: Icon(Icons.alarm_outlined),
+            selectedIcon: Icon(Icons.alarm_rounded, color: Color(0xFFD81B60)),
             label: 'Reminders',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.storefront_outlined),
+            selectedIcon: Icon(Icons.storefront_rounded, color: Color(0xFFD81B60)),
+            label: 'Shops/Foster',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.medical_services_outlined),
+            selectedIcon: Icon(Icons.medical_services_rounded, color: Color(0xFFD81B60)),
+            label: 'Vets',
           ),
         ],
       ),

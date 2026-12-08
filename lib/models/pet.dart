@@ -4,82 +4,99 @@ import 'package:flutter/material.dart';
 class Pet {
   final String id;
   final String name;
+  final String category; // Dog, Cat, Bird, Other
   final String breed;
   final int age;
   final double weight;
   final String imagePath;
-  final String category; // Dog, Cat, Bird, Other
   final bool isFavorite;
-  final String notes; // New field for Care Notes / Bio
+  final String careNotes;
 
   Pet({
     required this.id,
     required this.name,
-    required this.breed,
-    required this.age,
+    required this.category,
+    this.breed = '',
+    this.age = 0,
     required this.weight,
-    this.imagePath = '',
-    this.category = 'Dog',
+    this.imagePath = '🐶',
     this.isFavorite = false,
-    this.notes = '',
+    this.careNotes = '',
+    String? notes,
   });
+
+  String get notes => careNotes;
+
+  String get healthStatus {
+    if (weight <= 0) return 'Check Weight';
+    switch (category) {
+      case 'Cat':
+        if (weight < 2.5) return 'Underweight';
+        if (weight > 6.5) return 'Overweight';
+        return 'Healthy';
+      case 'Dog':
+        if (weight < 4.0) return 'Underweight';
+        if (weight > 35.0) return 'Overweight';
+        return 'Healthy';
+      case 'Bird':
+        if (weight < 0.05) return 'Underweight';
+        if (weight > 1.5) return 'Overweight';
+        return 'Healthy';
+      default:
+        return 'Healthy';
+    }
+  }
+
+  Color get statusColor {
+    switch (healthStatus) {
+      case 'Healthy':
+        return Colors.teal.shade600;
+      case 'Underweight':
+        return Colors.orange.shade700;
+      case 'Overweight':
+        return Colors.redAccent;
+      default:
+        return const Color(0xFFD81B60);
+    }
+  }
 
   Pet copyWith({
     String? id,
     String? name,
+    String? category,
     String? breed,
     int? age,
     double? weight,
     String? imagePath,
-    String? category,
     bool? isFavorite,
+    String? careNotes,
     String? notes,
   }) {
     return Pet(
       id: id ?? this.id,
       name: name ?? this.name,
+      category: category ?? this.category,
       breed: breed ?? this.breed,
       age: age ?? this.age,
       weight: weight ?? this.weight,
       imagePath: imagePath ?? this.imagePath,
-      category: category ?? this.category,
       isFavorite: isFavorite ?? this.isFavorite,
-      notes: notes ?? this.notes,
+      careNotes: careNotes ?? notes ?? this.careNotes,
     );
-  }
-
-  String get healthStatus {
-    if (category == 'Cat') {
-      if (weight < 3.0) return 'Underweight 💛';
-      if (weight > 6.0) return 'Overweight 🧡';
-      return 'Healthy 💚';
-    } else if (category == 'Dog') {
-      if (weight < 5.0) return 'Underweight 💛';
-      if (weight > 30.0) return 'Overweight 🧡';
-      return 'Healthy 💚';
-    } else {
-      if (weight < 0.5) return 'Underweight 💛';
-      return 'Healthy 💚';
-    }
-  }
-
-  Color get statusColor {
-    if (healthStatus.contains('Underweight')) return Colors.orange.shade400;
-    if (healthStatus.contains('Overweight')) return Colors.deepOrange.shade400;
-    return Colors.teal.shade600;
   }
 
   Map<String, dynamic> toMap() {
     return {
       'id': id,
       'name': name,
+      'category': category,
       'breed': breed,
       'age': age,
       'weight': weight,
       'imagePath': imagePath,
-      'category': category,
       'isFavorite': isFavorite,
-      'notes': notes,
+      'careNotes': careNotes,
+      'notes': careNotes,
     };
   }
 
@@ -87,13 +104,17 @@ class Pet {
     return Pet(
       id: map['id'] ?? '',
       name: map['name'] ?? '',
-      breed: map['breed'] ?? '',
-      age: map['age']?.toInt() ?? 0,
-      weight: (map['weight'] as num?)?.toDouble() ?? 0.0,
-      imagePath: map['imagePath'] ?? '',
       category: map['category'] ?? 'Dog',
+      breed: map['breed'] ?? '',
+      age: (map['age'] is int)
+          ? map['age']
+          : int.tryParse(map['age']?.toString() ?? '0') ?? 0,
+      weight: (map['weight'] is num)
+          ? (map['weight'] as num).toDouble()
+          : double.tryParse(map['weight']?.toString() ?? '0') ?? 0.0,
+      imagePath: map['imagePath'] ?? '🐶',
       isFavorite: map['isFavorite'] ?? false,
-      notes: map['notes'] ?? '',
+      careNotes: map['careNotes'] ?? map['notes'] ?? '',
     );
   }
 
