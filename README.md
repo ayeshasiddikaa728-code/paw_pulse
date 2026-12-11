@@ -120,7 +120,7 @@ Make sure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone <(https://github.com/ayeshasiddikaa728-code/paw_pulse.git)>
 ```
 
 ### 2. Navigate to the Project Directory
