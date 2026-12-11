@@ -1,50 +1,160 @@
-# 🐾 PawPulse — Pet Care & Health Tracker
+# PawPulse 💕🐾
 
-**PawPulse** is a cute, baby-pink-themed Flutter mobile application designed to help pet parents effortlessly manage their furry and feathered friends' profiles, track their weight and health status, and organize daily care routines offline.
+**PawPulse** is a Flutter-based pet care, health tracking, budgeting, and emergency companion application. It features a soft baby pink and rose-themed design built with Material 3, providing pet owners with an organized and user-friendly way to manage their pets' daily care and well-being.
 
----
+## ✨ Key Features
 
-## ✨ Key Features (Phase 2)
+### 🏠 Home Dashboard & Care Insights
+- Personalized greeting banner.
+- Summary cards displaying total pets and upcoming care tasks.
+- Urgent care alert banner for **Overdue** and **Due Soon** tasks.
+- Smart care insights for better pet management.
+- Quick shortcuts to Expenses, Foster Stay, and full-screen SOS mode.
 
-* 🌸 **Aesthetic Baby Pink UI:** Built with Material 3, custom pastel pink color palettes, soft shadows, and cute cat/dog watermark cards.
-* 🐶 **Complete Pet CRUD Management:** Easily add, view, edit, and delete pet profiles using smooth modal bottom sheets.
-* 💚 **Automatic Health Status Badges:** Calculates and displays real-time health indicators (`Healthy 💚`, `Underweight 💛`, `Overweight 🧡`) based on pet category and weight.
-* 📊 **Dynamic Dashboard Stats:** Interactive overview displaying pet category breakdowns (Dogs, Cats, Birds) and an **Upcoming Birthday Banner 🎂**.
-* 🔍 **Instant Search & Category Filters:** Quickly search pets by name or breed, or filter them using interactive category chips (`All`, `Dogs`, `Cats`, `Birds`, `Others`).
-* 💖 **Favorites & Undo Delete:** Pin favorite pets to the top of the list with a heart toggle, and recover accidentally deleted pets via an instant `UNDO` SnackBar.
-* 💾 **Offline Persistence:** All pet records and preferences are securely cached locally using `SharedPreferences`.
+### 🐾 Pet Profiles & Health Tracking
+- Create, edit, and delete pet profiles.
+- Undo delete actions using SnackBar support.
+- Favorite-pin functionality for important pet profiles.
+- Search and filter pet profiles.
+- View detailed pet information.
+- Track weight history with visual trends.
+- Maintain individual pet care logs.
+- Daily feeding and food portion calculator.
+- Care summary export view.
 
----
+### ⏰ Care Reminders
+- Schedule and manage pet care reminders.
+- Category-based reminder styling.
+- Sort and filter reminders.
+- Toggle reminder completion status.
+- Automatic **Overdue** and **Due Soon** status badges.
 
-## 📸 Screenshots
+### 🥗 Daily Feeding & Food Portion Calculator
+- Estimate daily food portions based on pet profile details.
+- Calculate feeding portions according to individual pet care needs.
 
-| Dashboard & Stats | Pet Profiles & Health Badges | Add / Edit Pet Form |
-| :---: | :---: | :---: |
-| ![Dashboard](screenshots/dashboard.png) | ![Pets List](screenshots/pets_list.png) | ![Add Pet Form](screenshots/add_pet.png) |
+### 💰 Monthly Pet Expense & Budget Tracker
+- Record pet-related expenses.
+- Track monthly spending.
+- Monitor expenses against a monthly budget.
 
-*(Tip: Create a `screenshots` folder in your project root, add your app screenshots there, and match the filenames above to display them automatically!)*
+### 🏪 Pet Shops, Foster Homes & Foster Stay Checklist
+- Browse pet shops and foster homes.
+- Manage foster stay information.
+- Maintain a packing checklist for foster stays.
 
----
+### 👤 Owner Profile, Vet Directory & Emergency SOS
+- Store owner profile information.
+- Save owner emergency contact numbers.
+- Maintain a veterinary directory.
+- Access a high-visibility, full-screen emergency SOS card.
+- Display important pet details, owner emergency contacts, and vet phone numbers.
+- Copy emergency phone numbers to the clipboard with one tap.
 
-## 🛠️ Tech Stack & Architecture
+## 🏗️ Architecture & Tech Stack
 
-* **Framework:** Flutter (Dart)
-* **State Management:** Provider
-* **Local Storage:** SharedPreferences
-* **Design System:** Material 3 (Custom Baby Pink Theme)
+| Technology | Purpose |
+|---|---|
+| **Flutter** | Cross-platform application framework |
+| **Dart** | Programming language |
+| **Provider** | State management using MultiProvider and ChangeNotifier |
+| **SharedPreferences** | Local data persistence |
+| **Material 3** | Modern UI design system |
+| **Baby Pink & Rose Theme** | Application color palette |
 
-### 📂 Folder Structure
+### State Management
+- Provider
+- MultiProvider
+- ChangeNotifier
+
+### Local Data Persistence
+- SharedPreferences for storing application data locally on the device.
+
+## 📁 Project Structure
+
 ```text
 lib/
-├── main.dart                  # App entry point & Provider setup
+├── main.dart
+│
 ├── models/
-│   └── pet.dart               # Pet data model, JSON serialization & health logic
+│   ├── care_log.dart
+│   ├── foster_stay.dart
+│   ├── pet.dart
+│   ├── pet_expense.dart
+│   ├── pet_place.dart
+│   ├── profile_vet_models.dart
+│   └── reminder.dart
+│
 ├── providers/
-│   └── pet_provider.dart      # State management & SharedPreferences persistence
-├── screens/
-│   ├── main_screen.dart       # Bottom navigation wrapper
-│   ├── dashboard_screen.dart  # Category breakdown & birthday card
-│   ├── pets_screen.dart       # Pet list, search, filters & CRUD bottom sheet
-│   └── reminders_screen.dart  # Upcoming Phase 3 module
-└── utils/
-    └── app_theme.dart         # Custom baby pink theme & styling constants
+│   ├── care_log_provider.dart
+│   ├── expense_provider.dart
+│   ├── foster_stay_provider.dart
+│   ├── pet_place_provider.dart
+│   ├── pet_provider.dart
+│   ├── profile_vet_provider.dart
+│   └── reminder_provider.dart
+│
+└── screens/
+    ├── emergency_sos_screen.dart
+    ├── expenses_screen.dart
+    ├── foster_stay_screen.dart
+    ├── home_dashboard_screen.dart
+    ├── owner_vets_screen.dart
+    ├── pet_detail_screen.dart
+    └── pet_places_screen.dart
+```
+
+## 🚀 Getting Started
+
+Follow these steps to set up and run PawPulse on your local machine.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Flutter SDK
+- Dart SDK
+- Android Studio or Visual Studio Code
+- Android Emulator or a physical Android device
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-github-repository-url>
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd paw_pulse
+```
+
+### 3. Install Dependencies
+
+```bash
+flutter pub get
+```
+
+### 4. Run the Application
+
+```bash
+flutter run
+```
+
+## ⚠️ Known Limitations
+
+- **Local Storage Only:** Application data is stored locally on the device using SharedPreferences.
+- **No Cloud Backup:** There is currently no cloud-based backup or data synchronization.
+- **No Multi-Device Sync:** Data cannot be synchronized across multiple devices.
+- **No Push Notifications:** The application does not currently support push notifications.
+- **SOS Phone Actions:** Tapping phone numbers in the full-screen SOS view copies them to the clipboard instead of directly launching native phone calls.
+
+## 💗 Project Overview
+
+PawPulse aims to make everyday pet care easier by bringing pet profiles, health tracking, feeding calculations, care reminders, expense management, foster stay planning, and emergency information together in one application.
+
+With its soft baby pink and rose Material 3 interface, PawPulse provides a simple, organized, and user-friendly pet care management experience.
+
+---
+
+**Built with 💕 using Flutter & Dart.**
